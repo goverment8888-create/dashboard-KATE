@@ -95,8 +95,9 @@ export function BottomNav({ role, active, t }: { role: Role; active: string; t: 
           { href: "/leader", label: t.today, icon: Icon.clock },
           { href: "/leader/agenda", label: t.agenda, icon: Icon.list },
           { href: "/leader/settimana", label: t.week, icon: Icon.up },
+          { href: "/leader/riunione", label: "Riunione", icon: Icon.bolt, desk: true },
           { href: "/leader/team", label: t.team, icon: Icon.team },
-          { href: "/leader/domande", label: t.questions, icon: Icon.chat },
+          { href: "/leader/domande", label: t.questions, icon: Icon.chat, desk: true },
           { href: "/leader/accessi", label: t.access, icon: Icon.lock },
         ]
       : [
@@ -111,7 +112,7 @@ export function BottomNav({ role, active, t }: { role: Role; active: string; t: 
         {items.map((it) => {
           const on = active === it.href;
           return (
-            <li key={it.href} className="flex-1 lg:flex-none">
+            <li key={it.href} className={cx("flex-1 lg:flex-none", "desk" in it && it.desk && "hidden lg:block")}>
               <Link href={it.href} className={cx("flex min-h-[52px] flex-col items-center justify-center gap-0.5 rounded-2xl text-[11px] font-bold lg:min-h-[44px] lg:flex-row lg:justify-start lg:gap-3 lg:px-3 lg:text-sm", on ? "bg-ink-3 text-gold" : "text-mute lg:hover:bg-ink-3/60 lg:hover:text-cream")}>
                 <Svg d={it.icon} />
                 {it.label}

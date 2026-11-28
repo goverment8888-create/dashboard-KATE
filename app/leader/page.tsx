@@ -88,6 +88,10 @@ export default async function LeaderToday() {
         </div>
         </div>
 
+        <div className="mt-4 flex gap-2 lg:hidden">
+          <Link href="/leader/riunione" className="flex-1 rounded-2xl border border-line p-3 text-center text-sm font-bold">Riunione</Link>
+          <Link href="/leader/domande" className="flex-1 rounded-2xl border border-line p-3 text-center text-sm font-bold">{t.questions}</Link>
+        </div>
         <div className="lg:pt-[52px]">
         <div className="mt-4 grid grid-cols-3 gap-2 lg:mt-0">
           {kpis.map((k) => (
