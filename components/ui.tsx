@@ -1,0 +1,126 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { setLangAction } from "@/lib/actions";
+import { LANGS, type T } from "@/lib/i18n";
+import type { Lang, Role } from "@/lib/types";
+
+export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
+
+export function LangSwitch({ lang }: { lang: Lang }) {
+  return (
+    <form action={setLangAction} className="flex gap-1 rounded-full bg-ink-2 p-[3px]">
+      {LANGS.map((l) => (
+        <button key={l} name="lang" value={l} aria-pressed={l === lang} className={cx("min-h-[30px] rounded-full px-2.5 text-[11px] font-extrabold uppercase", l === lang ? "bg-gold text-ink" : "text-mute")}>
+          {l}
+        </button>
+      ))}
+    </form>
+  );
+}
+
+export function TopBar({ lang }: { lang: Lang }) {
+  return (
+    <div className="pt-safe flex items-center justify-between px-5 pt-5">
+      <span className="text-[13px] font-extrabold tracking-[0.18em] text-gold">TEAM KATRYN</span>
+      <LangSwitch lang={lang} />
+    </div>
+  );
+}
+
+export function Label({ children, right }: { children: ReactNode; right?: ReactNode }) {
+  return (
+    <div className="mt-6 mb-2.5 flex items-baseline justify-between px-1">
+      <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-mute">{children}</h2>
+      {right && <span className="text-[11px] text-mute-2">{right}</span>}
+    </div>
+  );
+}
+
+export function Card({ children, className }: { children: ReactNode; className?: string }) {
+  return <section className={cx("rounded-[18px] bg-ink-2", className)}>{children}</section>;
+}
+
+export function Initials({ name, size = 38 }: { name: string; size?: number }) {
+  const ini = name.split(/\s+/).map((p) => p[0]).join("").slice(0, 2).toUpperCase();
+  return (
+    <span className="grid shrink-0 place-items-center rounded-xl bg-ink-3 font-extrabold text-gold" style={{ width: size, height: size, fontSize: size * 0.34 }} aria-hidden>
+      {ini}
+    </span>
+  );
+}
+
+export function Ring({ pct, top, bottom, size = 76 }: { pct: number; top: string; bottom?: string; size?: number }) {
+  const r = size / 2 - 6;
+  const c = 2 * Math.PI * r;
+  return (
+    <span className="relative grid shrink-0 place-items-center" style={{ width: size, height: size }}>
+      <svg width={size} height={size} className="-rotate-90" aria-hidden>
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#1f3242" strokeWidth="7" />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#d9b56a" strokeWidth="7" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - Math.min(100, pct) / 100)} />
+      </svg>
+      <span className="absolute flex flex-col items-center leading-tight">
+        <span className="text-[15px] font-extrabold">{top}</span>
+        {bottom && <span className="text-[9px] font-bold uppercase tracking-[0.08em] text-gold">{bottom}</span>}
+      </span>
+    </span>
+  );
+}
+
+export const Icon = {
+  alert: <path d="M12 8v5M12 17h.01M12 3a9 9 0 100 18 9 9 0 000-18z" />,
+  up: <path d="M12 3v18M5 9l7-6 7 6" />,
+  bolt: <path d="M13 3L5 14h6l-1 7 8-11h-6z" />,
+  list: <path d="M4 6h16M4 12h10M4 18h6" />,
+  clock: <path d="M12 7v5l3 2M12 3a9 9 0 100 18 9 9 0 000-18z" />,
+  team: <path d="M9 11.5a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.8c1.9.8 3.1 2.6 3.5 5.2" />,
+  chat: <path d="M21 12a8 8 0 01-11.6 7.2L4 20l1-4.6A8 8 0 1121 12z" />,
+  lock: <path d="M5 10h14v10H5zM8 10V7a4 4 0 018 0v3" />,
+  file: <path d="M14 3H6v18h12V7zM14 3v4h4" />,
+  user: <path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-4 4-6 8-6s7 2 8 6" />,
+  arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
+};
+
+export function Svg({ d, size = 20, color = "currentColor", width = 2 }: { d: ReactNode; size?: number; color?: string; width?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      {d}
+    </svg>
+  );
+}
+
+export function BottomNav({ role, active, t }: { role: Role; active: string; t: T }) {
+  const items =
+    role === "superadmin"
+      ? [
+          { href: "/leader", label: t.today, icon: Icon.clock },
+          { href: "/leader/team", label: t.team, icon: Icon.team },
+          { href: "/leader/domande", label: t.questions, icon: Icon.chat },
+          { href: "/leader/accessi", label: t.access, icon: Icon.lock },
+        ]
+      : [
+          { href: "/oggi", label: t.today, icon: Icon.clock },
+          { href: "/file", label: t.files, icon: Icon.file },
+          { href: "/profilo", label: t.profile, icon: Icon.user },
+        ];
+  return (
+    <nav className="bottom-safe fixed inset-x-0 bottom-0 z-30 px-4">
+      <ul className="mx-auto flex max-w-md rounded-[22px] bg-ink-2/95 p-1.5 shadow-[0_8px_30px_rgba(0,0,0,0.35)] backdrop-blur">
+        {items.map((it) => {
+          const on = active === it.href;
+          return (
+            <li key={it.href} className="flex-1">
+              <Link href={it.href} className={cx("flex min-h-[52px] flex-col items-center justify-center gap-0.5 rounded-2xl text-[11px] font-bold", on ? "bg-ink-3 text-gold" : "text-mute")}>
+                <Svg d={it.icon} />
+                {it.label}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}
+
+export function Screen({ children }: { children: ReactNode }) {
+  return <div className="pb-nav mx-auto min-h-dvh max-w-md">{children}</div>;
+}

@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0e1a24;
+  --color-ink-2: #15232f;
+  --color-ink-3: #1f3242;
+  --color-line: #22384a;
+  --color-cream: #f4efe6;
+  --color-mute: #8fa0ae;
+  --color-mute-2: #5f7382;
+  --color-gold: #d9b56a;
+  --color-gold-2: #f0d79a;
+  --color-red: #e5786b;
+  --color-amber: #e8b04b;
+  --color-teal: #6cc5c0;
+}
+
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; background: var(--color-ink); }
+body { background: var(--color-ink); color: var(--color-cream); min-height: 100dvh; }
+.pt-safe { padding-top: max(env(safe-area-inset-top), 0px); }
+.pb-nav { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+.bottom-safe { padding-bottom: max(env(safe-area-inset-bottom), 12px); }
+input, textarea, select { font-size: 16px; }
+::placeholder { color: var(--color-mute-2); }
