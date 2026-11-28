@@ -62,6 +62,8 @@ export default async function LeaderToday() {
   const alerts = buildAlerts(s, date, t);
   const dateLabel = new Intl.DateTimeFormat(LOCALE[lang], { weekday: "long", day: "numeric", month: "long" }).format(new Date(date + "T12:00:00Z"));
   const synced = syncedLabel(s.teamSyncedAt, LOCALE[lang]);
+  const evFmt = new Intl.DateTimeFormat(LOCALE[lang], { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: process.env.APP_TIMEZONE || "Europe/Rome" });
+  const upcoming = (s.agenda?.events ?? []).filter((e) => new Date(e.end).getTime() >= Date.now()).sort((a, b) => a.start.localeCompare(b.start)).slice(0, 3);
   const kpis = [
     { label: t.kQp, value: L?.qualificationPts ?? "—" },
     { label: t.kTeam, value: L?.teamSponsorPoints ?? "—" },
@@ -111,6 +113,18 @@ export default async function LeaderToday() {
             </div>
           </div>
         )}
+        <Label right={s.agenda ? undefined : "—"}>Prossimi appuntamenti</Label>
+        <Card className="divide-y divide-line">
+          {!s.agenda && <p className="px-4 py-4 text-sm text-mute">Dati Google non ancora ricevuti.</p>}
+          {s.agenda && upcoming.length === 0 && <p className="px-4 py-4 text-sm text-mute">Nessun evento nei prossimi 7 giorni.</p>}
+          {upcoming.map((e) => (
+            <Link key={e.id} href="/leader/agenda" className="block px-4 py-3">
+              <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-gold">{evFmt.format(new Date(e.start))}</p>
+              <p className="truncate text-sm font-bold">{e.title || "(senza titolo)"}{e.zoomUrl ? " · Zoom" : ""}</p>
+            </Link>
+          ))}
+        </Card>
+        {s.agenda?.inbox?.unreadInbox != null && <p className="mt-2 px-1 text-[11px] text-mute">Gmail: {s.agenda.inbox.unreadInbox} email non lette</p>}
         </div>
       </main>
       <BottomNav role="superadmin" active="/leader" t={t} />

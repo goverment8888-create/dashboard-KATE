@@ -2,6 +2,7 @@ import { i18n, requireAdmin } from "@/lib/auth";
 import { toggleActiveAction } from "@/lib/actions";
 import { loadState } from "@/lib/store";
 import { fullName } from "@/lib/logic";
+import { tgCode } from "@/lib/tg";
 import { LOCALE } from "@/lib/i18n";
 import { InviteButton } from "@/components/client";
 import { BottomNav, Card, Initials, Label, Screen, TopBar, cx } from "@/components/ui";
@@ -30,6 +31,11 @@ export default async function AccessPage() {
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-bold">{m.name}</p>
                 <p className="truncate text-[11px] text-mute">{m.role === "superadmin" ? "SUPERADMIN" : m.mwrUsername ? t.linked : "—"} · {m.lastSeen ? `${t.lastSeen} ${fmt(m.lastSeen)}` : t.neverSeen}</p>
+                {m.role === "member" && (
+                  <p className="truncate text-[11px] text-mute">
+                    Telegram: {m.telegramId ? <span className="font-bold text-teal">collegato{m.telegramName ? ` (${m.telegramName})` : ""}</span> : <>codice <span className="font-mono font-bold text-gold">/start {tgCode(m.id)}</span>{s.botUsername && <> · <a className="underline" href={`https://t.me/${s.botUsername}?start=${tgCode(m.id)}`}>t.me/{s.botUsername}</a></>}</>}
+                  </p>
+                )}
               </div>
               {m.id !== me.memberId && (
                 <>

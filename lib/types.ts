@@ -11,6 +11,8 @@ export interface Member {
   lang?: Lang;
   lastSeen?: string | null;
   createdAt?: string;
+  telegramId?: number | null;
+  telegramName?: string | null;
 }
 
 export interface Invite {
@@ -29,7 +31,9 @@ export interface DailyReport {
   presentazioni: number;
   guestPass: number;
   iscrizioni: number;
+  incontri?: number;
   note?: string | null;
+  source?: "app" | "telegram";
 }
 
 export const REPORT_FIELDS = [
@@ -130,6 +134,21 @@ export interface State {
   teamSyncedAt: string | null;
   agenda?: Agenda | null;
   telegram?: TgMessage[];
+  goals?: WeeklyGoal[];
+  botUsername?: string | null;
+}
+
+export interface WeeklyGoal {
+  memberId: string;
+  week: string;
+  contatti?: number;
+  inviti?: number;
+  incontri?: number;
+  presentazioni?: number;
+  partner?: number;
+  formazione?: string | null;
+  setAt: string;
+  source: "app" | "telegram";
 }
 
 export interface AgendaEvent {
