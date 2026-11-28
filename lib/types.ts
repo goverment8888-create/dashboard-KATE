@@ -136,6 +136,8 @@ export interface State {
   telegram?: TgMessage[];
   goals?: WeeklyGoal[];
   botUsername?: string | null;
+  remindersEnabled?: boolean;
+  remindersLog?: { at: string; kind: string; sent: number }[];
 }
 
 export interface WeeklyGoal {

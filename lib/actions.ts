@@ -193,3 +193,11 @@ export async function acceptInviteAction(_: FormState, fd: FormData): Promise<Fo
   await setSessionCookie(member);
   redirect(member.role === "superadmin" ? "/leader" : "/oggi");
 }
+
+export async function toggleRemindersAction() {
+  await requireAdmin();
+  await updateState((st) => {
+    st.remindersEnabled = !st.remindersEnabled;
+  });
+  revalidatePath("/leader/riunione");
+}

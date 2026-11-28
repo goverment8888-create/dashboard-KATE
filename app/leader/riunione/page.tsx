@@ -6,6 +6,7 @@ import { LOCALE } from "@/lib/i18n";
 import { fullName } from "@/lib/logic";
 import { rankRows, weekRows, weekStart, type WeekRow } from "@/lib/week";
 import { CopyButton } from "@/components/client";
+import { toggleRemindersAction } from "@/lib/actions";
 import { BottomNav, Card, Label, Screen, TopBar, cx } from "@/components/ui";
 
 export const dynamic = "force-dynamic";
@@ -164,8 +165,20 @@ export default async function MeetingPage() {
             <Msg title="Lunedì: obiettivi della settimana" it={goalsIt} ru={goalsRu} />
             {thanksIt && <Msg title="Complimenti ai migliori" it={thanksIt} ru={thanksRu} />}
           </div>
+          <Label>Promemoria automatici del bot</Label>
+          <Card className="px-4 py-3 text-sm">
+            <div className="flex items-center justify-between gap-3">
+              <p>
+                {s.remindersEnabled ? <span className="font-bold text-teal">Attivi</span> : <span className="font-bold text-mute">Spenti</span>} · ogni sera alle 18:00 UTC a chi non ha fatto il report, il lunedì alle 07:00 UTC a chi non ha gli obiettivi. Solo ai membri collegati al bot ({s.members.filter((m) => m.role === "member" && m.telegramId).length}).
+              </p>
+              <form action={toggleRemindersAction}>
+                <button className={cx("min-h-[36px] shrink-0 rounded-full px-4 text-xs font-bold", s.remindersEnabled ? "border border-line" : "bg-gold text-ink")}>{s.remindersEnabled ? "Spegni" : "Attiva"}</button>
+              </form>
+            </div>
+            {(s.remindersLog ?? []).length > 0 && <p className="mt-2 text-[11px] text-mute">Ultimo invio: {s.remindersLog!.at(-1)!.kind} · {s.remindersLog!.at(-1)!.sent} messaggi · {new Date(s.remindersLog!.at(-1)!.at).toISOString().slice(0, 16).replace("T", " ")} UTC</p>}
+          </Card>
           <p className="mt-2 px-1 text-[11px] text-mute">
-            I messaggi non partono da soli: li copi tu e li incolli dove vuoi. Dettaglio per persona in <Link href="/leader/settimana" className="underline">Settimana</Link>.
+            I messaggi qui sopra non partono da soli: li copi tu e li incolli dove vuoi. Dettaglio per persona in <Link href="/leader/settimana" className="underline">Settimana</Link>.
           </p>
         </div>
       </main>
