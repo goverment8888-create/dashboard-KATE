@@ -72,6 +72,14 @@ export async function requireAdmin(): Promise<Session> {
   return s;
 }
 
+const THEME = "tk_theme";
+export async function getTheme(): Promise<"dark" | "light"> {
+  return (await cookies()).get(THEME)?.value === "light" ? "light" : "dark";
+}
+export async function setThemeCookie(t: "dark" | "light") {
+  (await cookies()).set(THEME, t, { ...opts, httpOnly: false });
+}
+
 export async function getLang(): Promise<Lang> {
   const v = (await cookies()).get(LANG)?.value as Lang | undefined;
   return v && LANGS.includes(v) ? v : "it";

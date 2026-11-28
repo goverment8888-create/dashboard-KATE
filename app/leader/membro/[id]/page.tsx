@@ -19,7 +19,7 @@ export default async function MemberPage({ params }: { params: Promise<{ id: str
   const reps = s.reports.filter((r) => r.memberId === id);
   const qs = s.questions.filter((q) => (q.memberId === id || q.memberId === null) && q.date >= days[7]).sort((a, b) => b.date.localeCompare(a.date));
   const files = s.files.filter((f) => f.memberId === id).slice(-20).reverse();
-  const color = (sc: number, has: boolean) => (!has ? "#1f3242" : sc >= 70 ? "#6cc5c0" : sc >= 35 ? "#e8b04b" : "#e5786b");
+  const color = (sc: number, has: boolean) => (!has ? "var(--color-track)" : sc >= 70 ? "var(--color-teal)" : sc >= 35 ? "var(--color-amber)" : "var(--color-red)");
   return (
     <Screen>
       <TopBar lang={lang} />

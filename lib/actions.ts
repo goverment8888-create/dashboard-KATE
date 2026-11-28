@@ -3,7 +3,7 @@
 import { randomBytes, randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { clearSession, getLang, hashPin, rememberedUser, requireAdmin, requireSession, setLangCookie, setSessionCookie } from "./auth";
+import { clearSession, getLang, getTheme, hashPin, rememberedUser, requireAdmin, requireSession, setLangCookie, setSessionCookie, setThemeCookie } from "./auth";
 import { loadState, putFile, updateState } from "./store";
 import { today } from "./dates";
 import { DICTS, LANGS } from "./i18n";
@@ -44,6 +44,11 @@ export async function switchUserAction() {
 export async function logoutAction() {
   await clearSession();
   redirect("/login");
+}
+
+export async function toggleThemeAction() {
+  await setThemeCookie((await getTheme()) === "light" ? "dark" : "light");
+  revalidatePath("/", "layout");
 }
 
 export async function setLangAction(fd: FormData) {

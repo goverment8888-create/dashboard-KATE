@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { setLangAction } from "@/lib/actions";
+import { setLangAction, toggleThemeAction } from "@/lib/actions";
+import { getTheme } from "@/lib/auth";
 import { LANGS, type T } from "@/lib/i18n";
 import type { Lang, Role } from "@/lib/types";
 
@@ -18,11 +19,28 @@ export function LangSwitch({ lang }: { lang: Lang }) {
   );
 }
 
-export function TopBar({ lang }: { lang: Lang }) {
+export function ThemeSwitch({ theme }: { theme: "dark" | "light" }) {
+  const light = theme === "light";
   return (
-    <div className="pt-safe flex items-center justify-between px-5 pt-5 lg:justify-end">
-      <span className="text-[13px] font-extrabold tracking-[0.18em] text-gold lg:hidden">TEAM KATRYN</span>
-      <LangSwitch lang={lang} />
+    <form action={toggleThemeAction}>
+      <button aria-label={light ? "Tema scuro" : "Tema chiaro"} title={light ? "Tema scuro" : "Tema chiaro"} className="grid h-9 w-9 place-items-center rounded-full bg-ink-2 text-gold">
+        <Svg size={18} d={light ? <path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" /> : <path d="M12 4V2M12 22v-2M4 12H2M22 12h-2M5.6 5.6L4.2 4.2M19.8 19.8l-1.4-1.4M5.6 18.4l-1.4 1.4M19.8 4.2l-1.4 1.4M12 16a4 4 0 100-8 4 4 0 000 8z" />} />
+      </button>
+    </form>
+  );
+}
+
+export async function TopBar({ lang }: { lang: Lang }) {
+  const theme = await getTheme();
+  return (
+    <div className="pt-safe sticky top-0 z-30 bg-ink/90 backdrop-blur lg:static lg:bg-transparent lg:backdrop-blur-none">
+      <div className="flex items-center justify-between px-5 pt-3 pb-3 lg:justify-end lg:pt-5">
+        <span className="text-[13px] font-extrabold tracking-[0.18em] text-gold lg:hidden">TEAM KATRYN</span>
+        <div className="flex items-center gap-2">
+          <LangSwitch lang={lang} />
+          <ThemeSwitch theme={theme} />
+        </div>
+      </div>
     </div>
   );
 }
@@ -55,8 +73,8 @@ export function Ring({ pct, top, bottom, size = 76 }: { pct: number; top: string
   return (
     <span className="relative grid shrink-0 place-items-center" style={{ width: size, height: size }}>
       <svg width={size} height={size} className="-rotate-90" aria-hidden>
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#1f3242" strokeWidth="7" />
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#d9b56a" strokeWidth="7" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - Math.min(100, pct) / 100)} />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--color-track)" strokeWidth="7" />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--color-gold)" strokeWidth="7" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - Math.min(100, pct) / 100)} />
       </svg>
       <span className="absolute flex flex-col items-center leading-tight">
         <span className="text-[15px] font-extrabold">{top}</span>
@@ -108,7 +126,7 @@ export function BottomNav({ role, active, t }: { role: Role; active: string; t: 
   return (
     <nav className="bottom-safe fixed inset-x-0 bottom-0 z-30 px-4 lg:inset-y-0 lg:right-auto lg:w-60 lg:border-r lg:border-line lg:bg-ink-2/60 lg:px-3 lg:pt-6 lg:pb-6">
       <p className="hidden px-3 pb-6 text-[13px] font-extrabold tracking-[0.18em] text-gold lg:block">TEAM KATRYN</p>
-      <ul className="mx-auto flex max-w-md rounded-[22px] bg-ink-2/95 p-1.5 shadow-[0_8px_30px_rgba(0,0,0,0.35)] backdrop-blur lg:max-w-none lg:flex-col lg:gap-1 lg:rounded-none lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-none">
+      <ul className="mx-auto flex max-w-md rounded-[22px] bg-ink-2/95 p-1.5 shadow-nav backdrop-blur lg:max-w-none lg:flex-col lg:gap-1 lg:rounded-none lg:bg-transparent lg:p-0 lg:shadow-none lg:border-0 lg:backdrop-blur-none">
         {items.map((it) => {
           const on = active === it.href;
           return (

@@ -43,7 +43,7 @@ function Dots({ n, max = 4 }: { n: number; max?: number }) {
   return (
     <div className="flex justify-center gap-3.5" aria-hidden>
       {Array.from({ length: max }, (_, i) => (
-        <span key={i} className={cx("h-3.5 w-3.5 rounded-full", i < n ? "bg-gold" : "border-2 border-[#3a5466]")} />
+        <span key={i} className={cx("h-3.5 w-3.5 rounded-full", i < n ? "bg-gold" : "border-2 border-dot")} />
       ))}
     </div>
   );

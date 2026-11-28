@@ -22,8 +22,8 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
       <TopBar lang={lang} />
       <div className="flex flex-col items-center px-5 pt-14 text-center">
         <svg width="64" height="72" viewBox="0 0 64 72" aria-hidden>
-          <path d="M32 2l28 10v22c0 18-12 30-28 36C16 64 4 52 4 34V12z" fill="#15232F" stroke="#D9B56A" strokeWidth="2" />
-          <path d="M32 22l4.5 9.5 10.5 1.5-7.6 7.2 1.9 10.3L32 45.5l-9.3 5 1.9-10.3L17 33l10.5-1.5z" fill="#D9B56A" />
+          <path d="M32 2l28 10v22c0 18-12 30-28 36C16 64 4 52 4 34V12z" fill="var(--color-shield)" stroke="var(--color-gold)" strokeWidth="2" />
+          <path d="M32 22l4.5 9.5 10.5 1.5-7.6 7.2 1.9 10.3L32 45.5l-9.3 5 1.9-10.3L17 33l10.5-1.5z" fill="var(--color-gold)" />
         </svg>
         <h1 className="mt-5 text-[26px] font-extrabold">{who ? who.name : "Team Katryn"}</h1>
         <p className="mt-1 text-sm text-mute">{who ? t.pinTitle : t.whoAreYou}</p>
