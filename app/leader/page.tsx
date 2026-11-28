@@ -70,7 +70,7 @@ export default async function LeaderToday() {
   return (
     <Screen>
       <TopBar lang={lang} />
-      <header className="flex items-center gap-4 px-5 pt-6">
+      <header className="flex items-center gap-4 px-5 pt-6 lg:px-4">
         <div className="min-w-0 flex-1">
           <p className="text-[13px] capitalize text-mute">{dateLabel}</p>
           <h1 className="mt-1 text-[28px] font-extrabold leading-tight">{t.hello}, {me.name}</h1>
@@ -78,13 +78,16 @@ export default async function LeaderToday() {
         {L?.pctToNextRank != null ? <Ring pct={L.pctToNextRank} top={`${L.pctToNextRank}%`} bottom={L.nextRank ?? ""} /> : L?.rank ? <Ring pct={100} top={L.rank} /> : null}
       </header>
 
-      <main className="px-4">
+      <main className="px-4 lg:grid lg:grid-cols-3 lg:gap-6">
+        <div className="lg:col-span-2">
         <Label right={synced ? `${t.syncedAt} · ${synced}` : t.notSynced}>{t.today}</Label>
         <div className="flex flex-col gap-2">
           {alerts.length ? alerts.map((a) => <AlertRow key={a.id} a={a} />) : <Card className="px-4 py-5 text-center text-sm text-mute">{s.team.length ? "✓" : t.noTeam}</Card>}
         </div>
+        </div>
 
-        <div className="mt-4 grid grid-cols-3 gap-2">
+        <div className="lg:pt-[52px]">
+        <div className="mt-4 grid grid-cols-3 gap-2 lg:mt-0">
           {kpis.map((k) => (
             <div key={k.label} className="rounded-2xl border border-line p-3">
               <p className={cx("text-xl font-extrabold", k.gold && "text-gold")}>{k.value}</p>
@@ -108,6 +111,7 @@ export default async function LeaderToday() {
             </div>
           </div>
         )}
+        </div>
       </main>
       <BottomNav role="superadmin" active="/leader" t={t} />
     </Screen>

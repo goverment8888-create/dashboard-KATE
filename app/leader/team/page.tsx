@@ -28,7 +28,43 @@ export default async function TeamPage({ searchParams }: { searchParams: Promise
           <Link key={i} href={`/leader/team?f=${i}`} className={cx("min-h-[36px] rounded-full px-3.5 py-2 text-xs font-bold", i === f ? "bg-cream text-ink" : "border border-line")}>{label}</Link>
         ))}
       </nav>
-      <main className="flex flex-col gap-1.5 px-4 pt-3">
+      <div className="hidden px-4 pt-4 lg:block">
+        {rows.length > 0 && (
+          <Card className="overflow-x-auto">
+            <table className="w-full whitespace-nowrap text-left text-[13px]">
+              <thead className="border-b border-line text-[11px] uppercase tracking-[0.1em] text-mute">
+                <tr>
+                  {["Nome", t.lvl, "Paese", "Rango", "Punti team", "Clienti", "Ingresso", "Sponsor", "Stato"].map((h) => (<th key={h} className="px-3 py-3 font-bold">{h}</th>))}
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((m) => {
+                  const app = byUser.get(m.username.toLowerCase());
+                  return (
+                    <tr key={m.username} className="border-b border-line/60 last:border-0 hover:bg-ink-3/50">
+                      <td className="px-3 py-2.5">
+                        <div className="flex items-center gap-2.5">
+                          <Initials name={fullName(m)} size={30} />
+                          {app ? <Link href={`/leader/membro/${app.id}`} className="font-bold hover:text-gold">{fullName(m)}</Link> : <span className="font-bold">{fullName(m)}</span>}
+                        </div>
+                      </td>
+                      <td className="px-3 py-2.5">{m.level}</td>
+                      <td className="px-3 py-2.5">{m.country}</td>
+                      <td className="px-3 py-2.5">{m.rank}{m.turbo ? " · Turbo" : ""}</td>
+                      <td className="px-3 py-2.5 font-extrabold">{m.teamPoints}</td>
+                      <td className="px-3 py-2.5">{m.customers}</td>
+                      <td className="px-3 py-2.5 text-mute">{m.joinDate ?? "—"}</td>
+                      <td className="px-3 py-2.5 text-mute">{m.sponsor || "—"}</td>
+                      <td className={cx("px-3 py-2.5 font-bold", m.qualified ? "text-teal" : "text-red")}>{m.qualified ? t.ok : t.notQ}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </Card>
+        )}
+      </div>
+      <main className="flex flex-col gap-1.5 px-4 pt-3 lg:hidden">
         {!rows.length && <Card className="px-4 py-5 text-center text-sm text-mute">{t.noTeam}</Card>}
         {rows.map((m) => {
           const app = byUser.get(m.username.toLowerCase());

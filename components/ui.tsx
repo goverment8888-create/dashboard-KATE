@@ -20,8 +20,8 @@ export function LangSwitch({ lang }: { lang: Lang }) {
 
 export function TopBar({ lang }: { lang: Lang }) {
   return (
-    <div className="pt-safe flex items-center justify-between px-5 pt-5">
-      <span className="text-[13px] font-extrabold tracking-[0.18em] text-gold">TEAM KATRYN</span>
+    <div className="pt-safe flex items-center justify-between px-5 pt-5 lg:justify-end">
+      <span className="text-[13px] font-extrabold tracking-[0.18em] text-gold lg:hidden">TEAM KATRYN</span>
       <LangSwitch lang={lang} />
     </div>
   );
@@ -103,13 +103,14 @@ export function BottomNav({ role, active, t }: { role: Role; active: string; t: 
           { href: "/profilo", label: t.profile, icon: Icon.user },
         ];
   return (
-    <nav className="bottom-safe fixed inset-x-0 bottom-0 z-30 px-4">
-      <ul className="mx-auto flex max-w-md rounded-[22px] bg-ink-2/95 p-1.5 shadow-[0_8px_30px_rgba(0,0,0,0.35)] backdrop-blur">
+    <nav className="bottom-safe fixed inset-x-0 bottom-0 z-30 px-4 lg:inset-y-0 lg:right-auto lg:w-60 lg:border-r lg:border-line lg:bg-ink-2/60 lg:px-3 lg:pt-6 lg:pb-6">
+      <p className="hidden px-3 pb-6 text-[13px] font-extrabold tracking-[0.18em] text-gold lg:block">TEAM KATRYN</p>
+      <ul className="mx-auto flex max-w-md rounded-[22px] bg-ink-2/95 p-1.5 shadow-[0_8px_30px_rgba(0,0,0,0.35)] backdrop-blur lg:max-w-none lg:flex-col lg:gap-1 lg:rounded-none lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-none">
         {items.map((it) => {
           const on = active === it.href;
           return (
-            <li key={it.href} className="flex-1">
-              <Link href={it.href} className={cx("flex min-h-[52px] flex-col items-center justify-center gap-0.5 rounded-2xl text-[11px] font-bold", on ? "bg-ink-3 text-gold" : "text-mute")}>
+            <li key={it.href} className="flex-1 lg:flex-none">
+              <Link href={it.href} className={cx("flex min-h-[52px] flex-col items-center justify-center gap-0.5 rounded-2xl text-[11px] font-bold lg:min-h-[44px] lg:flex-row lg:justify-start lg:gap-3 lg:px-3 lg:text-sm", on ? "bg-ink-3 text-gold" : "text-mute lg:hover:bg-ink-3/60 lg:hover:text-cream")}>
                 <Svg d={it.icon} />
                 {it.label}
               </Link>
@@ -122,5 +123,9 @@ export function BottomNav({ role, active, t }: { role: Role; active: string; t: 
 }
 
 export function Screen({ children }: { children: ReactNode }) {
-  return <div className="pb-nav mx-auto min-h-dvh max-w-md">{children}</div>;
+  return (
+    <div className="pb-nav mx-auto min-h-dvh max-w-md lg:max-w-none lg:pb-12 lg:pl-60">
+      <div className="lg:mx-auto lg:max-w-6xl lg:px-6">{children}</div>
+    </div>
+  );
 }
