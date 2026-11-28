@@ -128,6 +128,51 @@ export interface State {
   leaderHistory: LeaderSnapshot[];
   team: TeamMemberMwr[];
   teamSyncedAt: string | null;
+  agenda?: Agenda | null;
+  telegram?: TgMessage[];
+}
+
+export interface AgendaEvent {
+  source: "calendar";
+  id: string;
+  title: string;
+  start: string;
+  end: string;
+  allDay: boolean;
+  zoomUrl: string | null;
+  calendar: string;
+}
+
+export interface AgendaEmail {
+  source: "gmail";
+  id: string;
+  threadId: string;
+  subject: string;
+  from: string;
+  date: string;
+  unread: boolean;
+  zoomUrl: string | null;
+  snippet: string;
+  link: string;
+}
+
+export interface Agenda {
+  syncedAt: string;
+  timeZone?: string;
+  events: AgendaEvent[];
+  emails: AgendaEmail[];
+  inbox?: { unreadInbox?: number; unreadImportant?: number };
+}
+
+export interface TgMessage {
+  id: string;
+  chatId: number;
+  chatTitle: string;
+  chatType: string;
+  from: string;
+  fromId: number | null;
+  date: string;
+  text: string;
 }
 
 export interface Session {

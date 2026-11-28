@@ -93,6 +93,7 @@ export function BottomNav({ role, active, t }: { role: Role; active: string; t: 
     role === "superadmin"
       ? [
           { href: "/leader", label: t.today, icon: Icon.clock },
+          { href: "/leader/agenda", label: t.agenda, icon: Icon.list },
           { href: "/leader/team", label: t.team, icon: Icon.team },
           { href: "/leader/domande", label: t.questions, icon: Icon.chat },
           { href: "/leader/accessi", label: t.access, icon: Icon.lock },
