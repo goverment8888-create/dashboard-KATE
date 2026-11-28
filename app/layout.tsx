@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description: "MWR Life · Team Katryn",
   manifest: "/manifest.webmanifest",
   appleWebApp: { capable: true, title: "Team Katryn", statusBarStyle: "black-translucent" },
-  icons: { icon: "/icons/icon-192.png", apple: "/icons/apple-touch-icon.png" },
+  icons: { icon: [{ url: "/favicon.ico", sizes: "any" }, { url: "/brand/favicon-32.png", type: "image/png", sizes: "32x32" }], apple: "/brand/apple-touch-icon.png" },
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#0e1a24" };
